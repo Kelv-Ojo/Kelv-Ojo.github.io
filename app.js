@@ -4,7 +4,7 @@ document.querySelector('.dialog-close').addEventListener('click',()=>dialog.clos
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  let count=0,moreCount=0;
- document.querySelectorAll('.project').forEach(card=>{
+ document.querySelectorAll('#work .project').forEach(card=>{
   card.hidden=button.dataset.filter!=='all'&&!card.dataset.tags.split(' ').includes(button.dataset.filter);
   if(!card.hidden){count++;if(card.closest('#more-projects'))moreCount++;}
  });
@@ -55,10 +55,15 @@ menuToggle.addEventListener('click',()=>{
 });
 menu.querySelector('.menu-close').addEventListener('click',closeMenu);
 menu.querySelectorAll('a').forEach(link=>link.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ const destination=new URL(link.href,location.href);
+ // Other pages must retain normal navigation; they may have no fragment at all.
+ if(destination.origin!==location.origin||destination.pathname!==location.pathname||destination.search!==location.search||!destination.hash){closeMenu();return;}
+ const target=document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+ if(!target){closeMenu();return;}
  event.preventDefault();
- const target=document.querySelector(link.hash);
  closeMenu();
- history.replaceState(null,'',link.hash);
+ history.replaceState(null,'',destination.hash);
  requestAnimationFrame(()=>target.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth'}));
 }));
 menu.addEventListener('click',event=>{if(event.target===menu){const r=menu.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeMenu();}});

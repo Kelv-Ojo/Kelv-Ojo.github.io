@@ -175,7 +175,7 @@ body.menu-open{overflow:hidden}
 
 /* Abstract dot fields use the angel only as a silhouette, never as a solid image. */
 .angel-art{display:block;position:relative;width:200px;aspect-ratio:1/1.08;margin:36px 0 0;padding:0;border:0;background:none;cursor:pointer}
-.angel-art>span{display:block;width:100%;height:100%;background-image:radial-gradient(circle,#172238 1.1px,transparent 1.4px),radial-gradient(circle,#987334b3 .8px,transparent 1.15px);background-size:6px 6px,18px 18px;background-position:0 0,3px 4px;-webkit-mask:url('assets/angel-silhouette.webp') center/contain no-repeat;mask:url('assets/angel-silhouette.webp') center/contain no-repeat;opacity:.7}
+.angel-art>span{display:block;width:100%;height:100%;background-image:radial-gradient(circle,#172238 1.1px,transparent 1.4px),radial-gradient(circle,#987334b3 .8px,transparent 1.15px);background-size:6px 6px,18px 18px;background-position:0 0,3px 4px;-webkit-mask:url('assets/brand/winged-figure.svg') center/contain no-repeat;mask:url('assets/brand/winged-figure.svg') center/contain no-repeat;opacity:.7}
 .contact-heading .angel-art{width:120px;margin-top:24px}
 @keyframes particle-drift{0%,100%{transform:translateY(0) rotate(-2deg);opacity:.6}50%{transform:translateY(-8px) rotate(2deg);opacity:.85}}
 @keyframes dot-flow{to{background-position:6px 12px,-15px 22px}}

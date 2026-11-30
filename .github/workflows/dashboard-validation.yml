@@ -1,9 +1,9 @@
 name: Verify interactive dashboards
 on:
   push:
-    paths: ['demos/**', '*.html', '.gitattributes', '.github/workflows/dashboard-validation.yml']
+    paths: ['demos/**', 'it/**', 'labs/**', 'app.js', '*.html', 'project-pages.*', '.gitattributes', '.github/workflows/dashboard-validation.yml']
   pull_request:
-    paths: ['demos/**', '*.html', '.gitattributes', '.github/workflows/dashboard-validation.yml']
+    paths: ['demos/**', 'it/**', 'labs/**', 'app.js', '*.html', 'project-pages.*', '.gitattributes', '.github/workflows/dashboard-validation.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -17,3 +17,19 @@ jobs:
       - run: node --version
       - run: node --check demos/dashboards.js
       - run: node demos/test-dashboards.cjs
+      - run: node --check project-pages.js
+      - run: node --check demos/explorer.js
+      - run: node demos/test-project-pages.cjs
+      - run: node --test demos/test-site-checks.cjs demos/test-explorer-loading.cjs demos/test-mobile-navigation.cjs
+      - name: Validate the separately authored IT operations lab
+        run: python3 -m unittest discover -s labs/it-operations -p 'test_*.py' -v
+      - name: Verify fictional PowerShell access and support checks
+        shell: pwsh
+        run: ./labs/it-operations/test-powershell.ps1
+      - name: Validate IT modules when private source is present
+        if: hashFiles('it/index.html') != ''
+        run: |
+          node --check it/it.js
+          node --check it/knight.js
+          node --check it/subnet-ui.js
+          node --test it/test-triage.mjs it/test-subnet.mjs
