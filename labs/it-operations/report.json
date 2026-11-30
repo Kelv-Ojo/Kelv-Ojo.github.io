@@ -1,0 +1,88 @@
+{
+  "scope": "Synthetic personal IT operations lab; no business outcomes",
+  "priority_rule": "P=min(4, impact+urgency-1); fictional matrix, not an ITIL mandate",
+  "assets": [
+    {
+      "asset_id": "LAB-01",
+      "category": "Laptop",
+      "status": "Active",
+      "tickets": 2
+    },
+    {
+      "asset_id": "LAB-02",
+      "category": "Laptop",
+      "status": "Active",
+      "tickets": 1
+    },
+    {
+      "asset_id": "LAB-03",
+      "category": "Switch",
+      "status": "Active",
+      "tickets": 1
+    },
+    {
+      "asset_id": "LAB-04",
+      "category": "Laptop",
+      "status": "Retired",
+      "tickets": 0
+    }
+  ],
+  "tickets": [
+    {
+      "ticket_id": "INC-01",
+      "asset_id": "LAB-01",
+      "state": "New",
+      "impact": 1,
+      "urgency": 1,
+      "owner": null,
+      "resolution": null,
+      "priority": 1
+    },
+    {
+      "ticket_id": "INC-04",
+      "asset_id": "LAB-03",
+      "state": "New",
+      "impact": 2,
+      "urgency": 1,
+      "owner": "Support-A",
+      "resolution": null,
+      "priority": 2
+    },
+    {
+      "ticket_id": "INC-02",
+      "asset_id": "LAB-01",
+      "state": "In Progress",
+      "impact": 2,
+      "urgency": 2,
+      "owner": "Support-A",
+      "resolution": null,
+      "priority": 3
+    },
+    {
+      "ticket_id": "INC-03",
+      "asset_id": "LAB-02",
+      "state": "Resolved",
+      "impact": 3,
+      "urgency": 2,
+      "owner": "Support-B",
+      "resolution": "DNS setting corrected in fictional scenario",
+      "priority": 4
+    },
+    {
+      "ticket_id": "INC-05",
+      "asset_id": null,
+      "state": "Closed",
+      "impact": 3,
+      "urgency": 3,
+      "owner": "Support-B",
+      "resolution": "User guidance confirmed in fictional scenario",
+      "priority": 4
+    }
+  ],
+  "summary": {
+    "assets": 4,
+    "tickets": 5,
+    "open": 3,
+    "unassigned_open": 1
+  }
+}

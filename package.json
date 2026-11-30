@@ -1,0 +1,8 @@
+{
+  "name": "kelvin-data-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test demos/test-site-checks.cjs demos/test-explorer-loading.cjs demos/test-mobile-navigation.cjs && node demos/test-dashboards.cjs && node demos/test-project-pages.cjs"
+  }
+}

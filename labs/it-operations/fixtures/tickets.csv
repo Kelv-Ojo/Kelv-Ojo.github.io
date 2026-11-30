@@ -1,0 +1,6 @@
+ticket_id,asset_id,state,impact,urgency,owner,resolution
+INC-01,LAB-01,New,1,1,,
+INC-02,LAB-01,In Progress,2,2,Support-A,
+INC-03,LAB-02,Resolved,3,2,Support-B,DNS setting corrected in fictional scenario
+INC-04,LAB-03,New,2,1,Support-A,
+INC-05,,Closed,3,3,Support-B,User guidance confirmed in fictional scenario
